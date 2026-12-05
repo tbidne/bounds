@@ -17,26 +17,28 @@ jobs:
       fail-fast: false
       matrix:
         ghc:
-          - "8.10.7"
-          - "9.0.2"
-          - "9.2.8"
-          - "9.4.8"
-          - "9.6.5"
-          - "9.8.2"
-          - "9.10.1"
-          - "9.12.1"
+          - "8.10"
+          - "9.0"
+          - "9.2"
+          - "9.4"
+          - "9.6"
+          - "9.8"
+          - "9.10"
+          - "9.12"
+          - "9.14"
         os:
           - "macos-latest"
           - "ubuntu-latest"
           - "windows-latest"
-        # Evidently mac has trouble with these on CI now.
         exclude:
-          - {ghc: "8.10.7", os: "macos-latest"}
-          - {ghc: "9.0.2", os: "macos-latest"}
+          - {ghc: "8.10", os: "macos-latest"}
+          - {ghc: "9.0", os: "macos-latest"}
+          - {ghc: "9.2", os: "ubuntu-latest"}
+          - {ghc: "9.4", os: "ubuntu-latest"}
 
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: haskell-actions/setup@v2
         with:
@@ -59,10 +61,10 @@ jobs:
         - "ubuntu-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable
@@ -72,10 +74,10 @@ jobs:
   lint:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable

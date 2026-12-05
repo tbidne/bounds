@@ -14,7 +14,7 @@
       perSystem =
         { pkgs, ... }:
         let
-          ghc-version = "ghc982";
+          ghc-version = "ghc9125";
           hlib = pkgs.haskell.lib;
           compiler = pkgs.haskell.packages."${ghc-version}";
           mkPkg =
